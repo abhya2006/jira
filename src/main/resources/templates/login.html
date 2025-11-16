@@ -1,40 +1,81 @@
 <!-- Developed by Abhay Kumar Pathak -->
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
-    <title>Login - Mini Jira</title>
+    <meta charset="UTF-8">
+    <title>MiniJira — Login</title>
+
     <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #0d6efd 0%, #6f42c1 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .login-card {
+            width: 360px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(6px);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .title {
+            font-weight: 700;
+            font-size: 28px;
+            color: #333;
+        }
+
+        .sub {
+            font-size: 13px;
+            color: #888;
+        }
+
+        .form-label {
+            font-weight: 600;
+        }
+    </style>
 </head>
-<body class="bg-light">
 
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-md-4">
+<body>
 
-            <div class="card shadow-sm">
-                <div class="card-body">
-                    <h3 class="text-center mb-3">MiniJira</h3>
-
-                    <form th:action="@{/login}" method="post">
-                        <div class="mb-3">
-                            <label>Username</label>
-                            <input class="form-control" name="username">
-                        </div>
-                        <div class="mb-3">
-                            <label>Password</label>
-                            <input class="form-control" type="password" name="password">
-                        </div>
-
-                        <button class="btn btn-primary w-100">Login</button>
-                    </form>
-
-                </div>
-            </div>
-
-            <p class="text-center mt-2 text-muted">Developed by Abhay Kumar Pathak</p>
-
-        </div>
+<div class="login-card">
+    <div class="text-center mb-3">
+        <div class="title">MiniJira</div>
+        <div class="sub">Login to manage your tasks</div>
     </div>
+
+    <form th:action="@{/login}" method="post">
+
+        <!-- Username -->
+        <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input class="form-control" name="username" required>
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input class="form-control" type="password" name="password" required>
+        </div>
+
+        <!-- Error message -->
+        <div th:if="${param.error}" class="alert alert-danger py-1">
+            Invalid username or password!
+        </div>
+
+        <button class="btn btn-primary w-100 mt-2">Login</button>
+    </form>
+
+    <p class="text-center mt-3 text-muted" style="font-size: 13px;">
+        Developed by <strong>Abhay Kumar Pathak</strong>
+    </p>
 </div>
 
 </body>

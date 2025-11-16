@@ -9,7 +9,9 @@ import java.util.Set;
 @Table(name = "app_user")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor
 public class User {
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(unique = true)
@@ -19,6 +21,11 @@ public class User {
     private String fullName;
 
     @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(
+            name = "user_roles",
+            joinColumns = @JoinColumn(name = "user_id")
+    )
+    @Column(name = "roles")
     @Enumerated(EnumType.STRING)
     private Set<Role> roles;
 }

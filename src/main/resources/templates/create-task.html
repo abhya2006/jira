@@ -1,47 +1,90 @@
 <!-- Developed by Abhay Kumar Pathak -->
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
-    <title>Create Task</title>
+    <meta charset="UTF-8">
+    <title>Create Task - MiniJira</title>
+
     <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background: #f4f7fb;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .card-custom {
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            padding: 25px 30px;
+        }
+
+        .header-title {
+            font-size: 23px;
+            font-weight: 700;
+            color: #0d6efd;
+        }
+
+        label {
+            font-weight: 600;
+        }
+    </style>
 </head>
-<body class="bg-light">
+
+<body>
 
 <div class="container mt-4">
-    <h3>Create Task</h3>
-    <hr>
 
-    <form th:action="@{/tasks/save}" method="post">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="header-title">Create New Task</div>
+        <a href="/dashboard" class="btn btn-outline-secondary">← Back to Dashboard</a>
+    </div>
 
-        <div class="mb-3">
-            <label class="form-label">Task Title</label>
-            <input name="title" class="form-control" required>
-        </div>
+    <div class="card-custom">
 
-        <div class="mb-3">
-            <label class="form-label">Description</label>
-            <textarea name="description" class="form-control"></textarea>
-        </div>
+        <form th:action="@{/tasks/save}" method="post">
 
-        <div class="mb-3">
-            <label class="form-label">Assign To</label>
-            <select name="assigneeId" class="form-control" required>
-                <option th:each="u : ${users}" th:value="${u.id}" th:text="${u.fullName}"></option>
-            </select>
-        </div>
+            <!-- Task Title -->
+            <div class="mb-3">
+                <label class="form-label">Task Title</label>
+                <input name="title" class="form-control" placeholder="Enter task title" required>
+            </div>
 
-        <div class="mb-3">
-            <label class="form-label">Select Project</label>
-            <select name="projectId" class="form-control" required>
-                <option th:each="p : ${projects}" th:value="${p.id}" th:text="${p.name}"></option>
-            </select>
-        </div>
+            <!-- Task Description -->
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea name="description" class="form-control" rows="3" placeholder="Write short task details"></textarea>
+            </div>
 
-        <button class="btn btn-success">Create Task</button>
-        <a href="/dashboard" class="btn btn-secondary">Cancel</a>
-    </form>
+            <!-- Assign User -->
+            <div class="mb-3">
+                <label class="form-label">Assign To</label>
+                <select name="assigneeId" class="form-select" required>
+                    <option disabled selected>Select a User</option>
+                    <option th:each="u : ${users}" th:value="${u.id}" th:text="${u.fullName}"></option>
+                </select>
+            </div>
 
-    <p class="text-end text-muted mt-3">Developed by Abhay Kumar Pathak</p>
+            <!-- Select Project -->
+            <div class="mb-3">
+                <label class="form-label">Select Project</label>
+                <select name="projectId" class="form-select" required>
+                    <option disabled selected>Select a Project</option>
+                    <option th:each="p : ${projects}" th:value="${p.id}" th:text="${p.name}"></option>
+                </select>
+            </div>
+
+            <!-- Buttons -->
+            <div class="mt-4">
+                <button class="btn btn-primary px-4">Create Task</button>
+                <a href="/dashboard" class="btn btn-secondary ms-2">Cancel</a>
+            </div>
+        </form>
+
+    </div>
+
+    <p class="text-end text-muted mt-3">Designed & Developed by <strong>Abhay Kumar Pathak</strong></p>
 </div>
 
 </body>
