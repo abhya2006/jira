@@ -1,0 +1,48 @@
+<!-- Developed by Abhay Kumar Pathak -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Task</title>
+    <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+
+<div class="container mt-4">
+    <h3>Create Task</h3>
+    <hr>
+
+    <form th:action="@{/tasks/save}" method="post">
+
+        <div class="mb-3">
+            <label class="form-label">Task Title</label>
+            <input name="title" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea name="description" class="form-control"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Assign To</label>
+            <select name="assigneeId" class="form-control" required>
+                <option th:each="u : ${users}" th:value="${u.id}" th:text="${u.fullName}"></option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Select Project</label>
+            <select name="projectId" class="form-control" required>
+                <option th:each="p : ${projects}" th:value="${p.id}" th:text="${p.name}"></option>
+            </select>
+        </div>
+
+        <button class="btn btn-success">Create Task</button>
+        <a href="/dashboard" class="btn btn-secondary">Cancel</a>
+    </form>
+
+    <p class="text-end text-muted mt-3">Developed by Abhay Kumar Pathak</p>
+</div>
+
+</body>
+</html>

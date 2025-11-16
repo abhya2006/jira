@@ -1,0 +1,122 @@
+<!-- Developed by Abhay Kumar Pathak -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css">
+    <style>
+        .kanban { background: #f8f9fa; padding: 15px; border-radius: 10px; }
+        .task { padding: 10px; margin-bottom: 10px; border-radius: 8px; background: white; box-shadow: 0 0 5px #ccc; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-light bg-white shadow-sm">
+    <div class="container-fluid">
+        <span class="navbar-brand mb-0 h1">MiniJira</span>
+        <a href="/logout" class="btn btn-outline-danger">Logout</a>
+    </div>
+</nav>
+
+<div class="container-fluid mt-3">
+    <div class="row">
+
+        <!-- TO DO -->
+        <div class="col">
+            <div class="text-end mb-3">
+                <a href="/tasks/create" class="btn btn-primary">+ Create New Task</a>
+            </div>
+
+            <h5>TO DO</h5>
+            <div class="kanban">
+                <div th:each="t : ${toDo}" class="task">
+                    <h6 th:text="${t.title}"></h6>
+
+                    <form th:action="@{/tasks/{id}/status(id=${t.id})}" method="post">
+                        <input type="hidden" name="status" value="IN_PROGRESS"/>
+                        <button class="btn btn-sm btn-primary">Start →</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- IN PROGRESS -->
+        <div class="col">
+            <h5>IN PROGRESS</h5>
+            <div class="kanban">
+                <div th:each="t : ${inProgress}" class="task">
+
+                    <h6 th:text="${t.title}"></h6>
+
+                    <form th:action="@{/tasks/{id}/status(id=${t.id})}" method="post" class="mb-1">
+                        <input type="hidden" name="status" value="IN_REVIEW"/>
+                        <button class="btn btn-sm btn-warning">Submit Review →</button>
+                    </form>
+
+                    <form th:action="@{/tasks/{id}/status(id=${t.id})}" method="post">
+                        <input type="hidden" name="status" value="TO_DO"/>
+                        <button class="btn btn-sm btn-secondary">← Move Back</button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- IN REVIEW -->
+        <div class="col">
+            <h5>IN REVIEW</h5>
+            <div class="kanban">
+                <div th:each="t : ${inReview}" class="task">
+
+                    <h6 th:text="${t.title}"></h6>
+
+                    <form th:action="@{/tasks/{id}/status(id=${t.id})}" method="post" class="mb-1">
+                        <input type="hidden" name="status" value="COMPLETED"/>
+                        <button class="btn btn-sm btn-success">✔ Completed</button>
+                    </form>
+
+                    <form th:action="@{/tasks/{id}/status(id=${t.id})}" method="post">
+                        <input type="hidden" name="status" value="IN_PROGRESS"/>
+                        <button class="btn btn-sm btn-secondary">← Back</button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- COMPLETED -->
+        <div class="col">
+            <h5>COMPLETED</h5>
+            <div class="kanban">
+                <div th:each="t : ${completed}" class="task">
+                    <h6 th:text="${t.title}"></h6>
+
+                    <form th:action="@{/tasks/{id}/status(id=${t.id})}" method="post">
+                        <input type="hidden" name="status" value="ACCEPTED"/>
+                        <button class="btn btn-sm btn-primary">Accept</button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ACCEPTED -->
+        <div class="col">
+            <h5>ACCEPTED</h5>
+            <div class="kanban">
+                <div th:each="t : ${accepted}" class="task">
+                    <h6 th:text="${t.title}"></h6>
+                    <span class="badge bg-success">Accepted ✔</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <br>
+    <p class="text-end text-muted">Developed by Abhay Kumar Pathak</p>
+
+</div>
+
+</body>
+</html>
